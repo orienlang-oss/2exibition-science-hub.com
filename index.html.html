@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Science Hub</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #eef2f7; color: #333; }
+    header { background: #1e3a8a; color: white; padding: 20px; text-align: center; }
+    nav { background: #2563eb; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+    .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .card h3 { margin-top: 0; color: #1e3a8a; }
+    footer { background: #1e3a8a; color: white; text-align: center; padding: 15px; margin-top: 20px; }
+    button { padding: 8px 12px; border: none; border-radius: 6px; background: #2563eb; color: white; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    input, textarea { width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+    .feedback-item { border-top: 1px solid #eee; padding: 10px 0; }
+    .small { font-size: 12px; color: gray; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔬 Science Hub</h1>
+  <p>Your Gateway to Science & Discovery</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#physics">Physics</a>
+  <a href="#chemistry">Chemistry</a>
+  <a href="#biology">Biology</a>
+  <a href="#feedback">Feedback</a>
+</nav>
+
+<div class="container">
+
+  <div class="card" id="physics">
+    <h3>Physics</h3>
+    <p>Physics is the study of matter, energy, motion, and force.</p>
+  </div>
+
+  <div class="card" id="chemistry">
+    <h3>Chemistry</h3>
+    <p>Chemistry studies substances, reactions, and composition of matter.</p>
+  </div>
+
+  <div class="card" id="biology">
+    <h3>Biology</h3>
+    <p>Biology focuses on living organisms and life processes.</p>
+  </div>
+
+  <!-- Feedback Section -->
+  <div class="card" id="feedback">
+    <h3>Leave Your Feedback</h3>
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="message" rows="4" placeholder="Write your feedback..."></textarea>
+    <button onclick="addFeedback()">Submit Feedback</button>
+
+    <h4>All Feedback</h4>
+    <div id="feedbackList"></div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Science Hub | All Rights Reserved
+</footer>
+
+<script>
+  function loadFeedback() {
+    const feedbackList = document.getElementById('feedbackList');
+    const feedbacks = JSON.parse(localStorage.getItem('scienceHubFeedback')) || [];
+    feedbackList.innerHTML = '';
+
+    feedbacks.forEach(fb => {
+      const div = document.createElement('div');
+      div.className = 'feedback-item';
+      div.innerHTML = `<strong>${fb.name}</strong> <div class='small'>${fb.date}</div><div>${fb.message}</div>`;
+      feedbackList.appendChild(div);
+    });
+  }
+
+  function addFeedback() {
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (name === '' || message === '') {
+      alert('Please fill in all fields');
+      return;
+    }
+
+    const feedbacks = JSON.parse(localStorage.getItem('scienceHubFeedback')) || [];
+
+    feedbacks.unshift({
+      name: name,
+      message: message,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem('scienceHubFeedback', JSON.stringify(feedbacks));
+
+    document.getElementById('name').value = '';
+    document.getElementById('message').value = '';
+
+    loadFeedback();
+  }
+
+  loadFeedback();
+</script>
+
+</body>
+</html>
